@@ -16,5 +16,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 	<text x="1104" y="530" text-anchor="end" font-family="Segoe UI, Geist, Arial, sans-serif" font-size="26" fill="#C9D3DD">abogadospapus.com.ar</text>
 </svg>`;
 
-await sharp(Buffer.from(svg)).png().toFile('public/og.png');
-console.log('og.png generado');
+await sharp(Buffer.from(svg))
+	.webp({ quality: 88, effort: 6, smartSubsample: true })
+	.toFile('public/og.webp');
+console.log('og.webp generado');

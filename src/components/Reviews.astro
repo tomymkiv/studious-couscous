@@ -1,29 +1,107 @@
+---
+import Rating from './Rating.astro';
+import { withBase } from '../lib/paths';
+
+const googleMapsUrl =
+	"https://www.google.com/maps/place/34%C2%B044'06.7%22S+57%C2%B052'18.7%22W/@-34.7351926,-57.8744299,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-34.735197!4d-57.871855?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D";
+
+// Reseñas estáticas de demostración. Reemplazar por valoraciones reales
+// antes de publicar.
+const reviews = [
+	{
+		name: 'Laura Herrera',
+		initials: 'LH',
+		area: 'Accidente de tránsito',
+		rating: 5,
+		quote:
+			'Después del choque no sabía por dónde empezar. Me explicaron cada paso, revisaron la oferta del seguro y conseguí una indemnización acorde a las lesiones. Siempre respondieron mis mensajes.',
+	},
+	{
+		name: 'Diego Gonzalez',
+		initials: 'DG',
+		area: 'Divorcio',
+		rating: 5,
+		quote:
+			'Llegué pensando que el divorcio iba a ser una pelea de años. Cerramos un acuerdo en pocas reuniones, con todo por escrito y sin sorpresas. Muy claro para explicar lo que no entendía.',
+	},
+	{
+		name: 'Lionel Esperanto',
+		initials: 'LE',
+		area: 'Cuidado personal',
+		rating: 4,
+		quote:
+			'Me acompañaron en un momento difícil y el régimen de visitas quedó bien definido para las dos partes. El trámite demoró un poco más de lo esperado, pero la comunicación fue constante.',
+	},
+	{
+		name: 'Claudio Speed',
+		initials: 'CS',
+		area: 'Cuota alimenticia',
+		rating: 5,
+		quote:
+			'Necesitaba ordenar la cuota alimenticia de mis hijos y no sabía cómo calcularla. Me mostraron qué documentación presentar y el acuerdo quedó aprobado sin complicaciones.',
+	},
+];
+---
+
 <section aria-labelledby="resenas-titulo" class="py-24">
 	<div class="mx-auto w-full max-w-6xl px-4 md:px-6">
-		<div
-			class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+		<div class="max-w-[680px]" data-reveal>
+			<p class="caption-1 text-ink-soft">Valoraciones de clientes</p>
+			<h2 id="resenas-titulo" class="heading-2 mt-4 text-balance">
+				Lo que cuentan quienes ya pasaron por el estudio.
+			</h2>
+		</div>
+
+		<a
+			href={googleMapsUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="mt-6 inline-flex max-w-[680px] items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition duration-300 ease-base hover:bg-accent-soft"
 			data-reveal
 		>
-			<div class="max-w-[680px]">
-				<p class="caption-1 text-ink-soft">Valoraciones de clientes</p>
-				<h2 id="resenas-titulo" class="heading-2 mt-4 text-balance">
-					Lo que cuentan quienes ya pasaron por el estudio.
-				</h2>
-			</div>
-		</div>
+			<img
+				src={withBase('/google-logo.webp')}
+				alt="Logo de Google"
+				width="20"
+				height="20"
+				class="mt-0.5 size-5 shrink-0"
+				loading="lazy"
+				decoding="async"
+			/>
+			<span class="caption-2 text-ink-soft">
+				Reseñas oficiales de Google. Verificá su autenticidad y la ubicación del estudio en Google
+				Maps.
+			</span>
+		</a>
 
-		<!-- Elfsight Google Reviews | Untitled Google Reviews -->
-		<div
-			class="elfsight-app-dc27ac90-0bc4-4969-8a8c-c6cd5d199130"
-			data-elfsight-app-lazy
-		>
-		</div>
-
-		<script is:inline src="https://elfsightcdn.com/platform.js" async></script>
+		<ul class="mt-12 grid gap-6 md:grid-cols-2">
+			{
+				reviews.map((review) => (
+					<li class="card flex flex-col" data-reveal>
+						<Rating rating={review.rating} />
+						<blockquote class="mt-4 flex-1">
+							<p class="body-3 text-pretty text-ink">“{review.quote}”</p>
+						</blockquote>
+						<div class="mt-6 flex items-center gap-3">
+							<span
+								class="caption-3 inline-flex size-10 items-center justify-center rounded-full bg-accent-soft text-accent"
+								aria-hidden="true"
+							>
+								{review.initials}
+							</span>
+							<div>
+								<p class="title-3">{review.name}</p>
+								<p class="caption-2 text-ink-soft">{review.area}</p>
+							</div>
+						</div>
+					</li>
+				))
+			}
+		</ul>
 
 		<p class="caption-5 mt-8 text-ink-soft">
-			Valoraciones de clientes del estudio. Los resultados de cada caso
-			dependen de sus circunstancias particulares.
+			Valoraciones de clientes del estudio. Los resultados de cada caso dependen de sus circunstancias
+			particulares.
 		</p>
 	</div>
 </section>

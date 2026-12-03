@@ -1,0 +1,4 @@
+dentro de pages, cada uno de los archivos tiene su seccion aparte en el sitio web. Es decir que si tenemos, por ejemplo, "privacidad.astro", en el sitio habrá una ruta con ese nombre.
+
+Ej: localhost:1234/privacidad
+Esto no aplica para index.astro ya que esta es la ruta raíz, por lo que su ruta sería simplemente "localhost:1234/"

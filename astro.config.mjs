@@ -9,5 +9,12 @@ export default defineConfig({
 	base: '/studious-couscous',
 	vite: {
 		plugins: [tailwindcss()],
+		// Permite exponer el servidor local con ngrok (HTTPS).
+		server: {
+			allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev', '.ngrok.app', '.ngrok.io'],
+		},
+		preview: {
+			allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev', '.ngrok.app', '.ngrok.io'],
+		},
 	},
 });
